@@ -163,7 +163,7 @@
 }
 .feature-item:hover {
   box-shadow: 0 6px 16px rgba(124, 93, 250, 0.462745098);
-  cursor: pointer;
+  cursor: default;
 }
 
 .feature-icon img {

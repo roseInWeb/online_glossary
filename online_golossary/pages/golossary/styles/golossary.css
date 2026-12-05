@@ -1,0 +1,247 @@
+.header-cont {
+  background-color: #faf7fe;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 1200px;
+  padding: 20px 40px;
+  margin: 0 auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 24px;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #623ab9;
+}
+.logo-text:hover {
+  color: rgba(98, 58, 185, 0.8666666667);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: #623ab9;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: rgba(98, 58, 185, 0.8666666667);
+}
+
+.nav-link:hover {
+  color: rgba(98, 58, 185, 0.8666666667);
+}
+
+.info-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+.info-button img {
+  width: 24px;
+}
+
+.main {
+  max-width: 1200px;
+  margin: 90px auto 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-pan {
+  width: 55%;
+  padding: 0 50px 0;
+}
+
+.right-pan {
+  width: 45%;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  right: 0;
+}
+.right-pan img {
+  height: 400px;
+}
+
+.features-grid {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  max-width: 450px;
+}
+
+.feature-item {
+  border-radius: 15px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  border-right: 1px solid #623ab9;
+  border-left: 1px solid #623ab9;
+  margin: 10px 0;
+  height: 100px;
+  width: 30%;
+}
+.feature-item:hover div {
+  color: rgba(98, 58, 185, 0.8666666667);
+}
+.feature-item:hover {
+  box-shadow: 0 6px 16px rgba(124, 93, 250, 0.462745098);
+  cursor: default;
+}
+
+.feature-icon img {
+  width: 28px;
+  height: 24px;
+}
+.feature-icon {
+  padding-bottom: 10px;
+}
+
+.feature-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #623ab9;
+}
+
+.word-row {
+  display: flex;
+  background-color: #fff;
+  max-width: 450px;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(157, 141, 241, 0.15);
+  padding: 15px 20px;
+  border: 2px solid rgba(157, 141, 241, 0.1);
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.word-row:hover {
+  box-shadow: 0 7px 21px rgba(157, 141, 241, 0.65);
+}
+
+.word-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.word-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #3d3460;
+}
+
+.word-transcription {
+  font-size: 16px;
+  color: #7b6f9e;
+  font-style: italic;
+}
+
+.delete-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn img {
+  width: 30px;
+}
+
+.action-buttons {
+  position: fixed;
+  top: 80px;
+  right: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.action-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  background-color: #f8f7fc;
+  color: #4f4675;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 117, 0.08);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action-btn:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(79, 70, 117, 0.14);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.action-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.footer-cont {
+  background-color: #faf7fe;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto auto;
+}
+.footer * {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+}/*# sourceMappingURL=golossary.css.map */

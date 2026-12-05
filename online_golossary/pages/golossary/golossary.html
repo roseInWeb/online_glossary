@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../../assets/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="./styles/golossary.css">
+    <script type="text/javascript" src="../../../node_modules/brython/brython.js" defer></script>
+    <title>Murlex</title>
+</head>
+<body onload="brython()" >
+    <header class="header-cont">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <img src="../../assets/images/logo.png" alt="logo">
+                </div>
+                <span class="logo-text">Мурлекс</span>
+            </div>
+            <div class="nav-container">
+                <a href="../main/main.html" class="nav-link">На главную</a>
+                <a href="#" class="info-button"><img src="../../assets/images/io.png" alt="i"></a>
+            </div>
+        </div>
+    </header>
+    <main class="main-cont">
+        <div class="main">
+            <div class="left-pan">
+                <!-- <div class="word-row">
+                    <div class="word-info">
+                        <span class="word-title">cat</span>
+                        <span class="word-transcription">[kæt]</span>
+                    </div>
+                    <div class="delete-btn">
+                        <img src="../../assets/images/delete.png" alt="">
+                    </div>
+                </div> -->
+            </div>
+            <div class="right-pan">
+                <img src="../../assets/images/small-cat.png" alt="">
+                <section class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon icon-search"><img src="../../assets/images/book.png" alt="book"></div>
+                        <div class="feature-title">Быстрый<br>поиск</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon icon-chart"><img src="../../assets/images/chart.png" alt="chart"></div>
+                        <div class="feature-title">Удобное<br>обучение</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon icon-heart"><img src="../../assets/images/like.png" alt="like"></div>
+                        <div class="feature-title">Сохранение<br>любимых слов</div>
+                    </div>
+                </section>
+            </div>
+            <div class="right-pan">
+                <div class="action-buttons">
+    <!-- Кнопка: Скачать -->
+                    <button class="action-btn" type="button" aria-label="Скачать список" title="Скачать">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    </button>
+
+                    <!-- Кнопка: Удалить -->
+                    <button class="action-btn" type="button" aria-label="Удалить список" title="Удалить">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </svg>
+                    </button>
+
+                    <!-- Кнопка: Закрыть -->
+                    <button class="action-btn" type="button" aria-label="Добавить" title="Добавить">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer-cont">
+        <div class="footer">
+            <span class="copyright-date">© 2026</span>
+            <a href="../about_us/intro.html" class="about_us">DreamTeam</a>
+        </div>
+    </footer>
+    <script type="text/python" src="./golossary.py"></script>
+    <!-- 1. Основной движок Brython -->
+    <script src="../../../node_modules/brython/brython.js"></script>
+    
+    <!-- 2. Стандартная библиотека (именно в ней лежит local_storage) -->
+    <script src="../../../node_modules/brython/brython_stdlib.js"></script>
+</body>
+</html>
