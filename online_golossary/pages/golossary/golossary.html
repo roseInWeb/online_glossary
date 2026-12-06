@@ -6,10 +6,44 @@
     <link rel="shortcut icon" href="../../assets/images/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="./styles/golossary.css">
-    <script type="text/javascript" src="../../../node_modules/brython/brython.js" defer></script>
+    <script src="../../../node_modules/brython/brython.js"></script>
+    <script src="../../../node_modules/brython/brython_stdlib.js"></script>
     <title>Murlex</title>
 </head>
-<body onload="brython()" >
+<body>
+    <div class="modal-overlay" id="addWordModal">
+        <form class="add-word-card" id="addWordForm" action="#" method="post">
+            <div class="card-header">
+                <h2 class="card-title">Новое слово</h2>
+                <button type="button" class="close-btn" title="Закрыть">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="word">Слово</label>
+                <input class="form-input" type="text" id="word" name="word" placeholder="word" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="transcription">Транскрипция</label>
+                <input class="form-input" type="text" id="transcription" name="transcription" placeholder="kæt">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Переводы</label>
+                <div class="translations-list" id="translationsList">
+                    <div class="translation-row">
+                        <input class="form-input" type="text" name="translations[]" placeholder="Перевод 1">
+                    </div>
+                </div>
+                <button type="button" class="add-translation-btn" id="addTranslationBtn">+ Добавить перевод</button>
+            </div>
+
+            <div class="card-actions">
+                <button type="button" class="btn btn-secondary">Отмена</button>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
     <header class="header-cont">
         <div class="header">
             <div class="logo-container">
@@ -94,10 +128,5 @@
         </div>
     </footer>
     <script type="text/python" src="./golossary.py"></script>
-    <!-- 1. Основной движок Brython -->
-    <script src="../../../node_modules/brython/brython.js"></script>
-    
-    <!-- 2. Стандартная библиотека (именно в ней лежит local_storage) -->
-    <script src="../../../node_modules/brython/brython_stdlib.js"></script>
 </body>
 </html>

@@ -1,18 +1,18 @@
 word_list = [
     {
         'word': 'cat',
-        'transcr': '[dhkf]',
+        'transc': '[dhkf]',
     },
     {
         'word': 'sfvs',
-        'transcr': '[ghdgfh]',
+        'transc': '[ghdgfh]',
     },
     {
         'word': 'cdfgd',
-        'transcr': '[dghgdh]',
+        'transc': '[dghgdh]',
     },
     {
         'word': 'dgsbdvac',
-        'transcr': '[dhghsdv]',
+        'transc': '[dhghsdv]',
     },
 ]

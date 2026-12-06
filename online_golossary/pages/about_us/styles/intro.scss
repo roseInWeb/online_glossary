@@ -1,13 +1,17 @@
+// Variables
 $base-color: #623ab9;
 $base-color-hover: #623ab9dd;
+$bg-chrome: #faf7fe;
+$text-dark: #2d3436;
+$text-muted: #747d8c;
 
 // Header
-
 .header-cont {
-    background-color: #faf7fe;
+    background-color: $bg-chrome;
     position: fixed;
     top: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .header {
@@ -37,6 +41,7 @@ $base-color-hover: #623ab9dd;
     font-size: 20px;
     font-weight: 700;
     color: $base-color;
+
     &:hover {
         color: $base-color-hover;
     }
@@ -53,13 +58,10 @@ $base-color-hover: #623ab9dd;
     font-weight: 500;
     color: $base-color;
     text-decoration: none;
+
     &:hover {
         color: $base-color-hover;
     }
-}
-
-.nav-link:hover {
-    color: $base-color-hover;
 }
 
 .info-button {
@@ -68,18 +70,20 @@ $base-color-hover: #623ab9dd;
     justify-content: center;
     width: 28px;
     height: 28px;
-    & img {
+
+    img {
         width: 24px;
     }
 }
 
+// Main & Cards
 .main {
     max-width: 1200px;
     margin: 90px auto 80px;
 }
 
 .card {
-    background-color: #faf7fe;
+    background-color: $bg-chrome;
     border-radius: 12px;
     padding: 12px 40px;
     display: flex;
@@ -89,11 +93,19 @@ $base-color-hover: #623ab9dd;
     align-items: center;
     box-shadow: 0 12px 18px rgba(108, 92, 231, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 24px rgba(108, 92, 231, 0.12);
+    }
 }
 
-.photo img {
-    width: 100px;
-    margin-right: 50px;
+.photo {
+    img {
+        width: 100px;
+        margin-right: 50px;
+        display: block;
+    }
 }
 
 .info {
@@ -105,20 +117,21 @@ $base-color-hover: #623ab9dd;
 .name {
     font-size: 1.15rem;
     font-weight: 600;
-    color: #2d3436;
+    color: $text-dark;
 }
 
 .intro {
     font-size: 0.9rem;
-    color: #747d8c;
+    color: $text-muted;
 }
 
-
+// Footer
 .footer-cont {
-    background-color: #faf7fe;
+    background-color: $bg-chrome;
     position: fixed;
     bottom: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .footer {
@@ -127,11 +140,11 @@ $base-color-hover: #623ab9dd;
     align-items: center;
     padding: 20px 40px;
     max-width: 1200px;
-    margin: 0 auto auto;
-    & * {
+    margin: 0 auto;
+
+    * {
         text-decoration: none;
         font-size: 16px;
         font-weight: 500;
     }
 }
-    
