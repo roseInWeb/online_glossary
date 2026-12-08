@@ -3,22 +3,17 @@ from browser import *
 from browser.local_storage import storage
 from list import word_list
 
+
 word_bar = document.querySelector('.left-pan')
 close_btn = document.querySelector('.close-btn')
 modal_overlay = document.querySelector('.modal-overlay')
+cancel_add_btn = document.querySelector('.btn-secondary')
+send_add_btn = document.querySelector('.btn-primary')
 save_btn, delete_all_btn, add_btn = document.querySelectorAll('.action-btn')
 
-def word_fill(a):
-    word_bar.html += f'''
-                <div class="word-row">
-                    <div class="word-info">
-                        <span class="word-title">{a['word']}</span>
-                        <span class="word-transcription">{a['transc']}</span>
-                    </div>
-                    <div class="delete-btn">
-                        <img src="../../assets/images/delete.png" alt="">
-                    </div>
-                </div>'''
+
+def vis_modal(disp):
+    setattr(modal_overlay.style, 'display', disp)
 
 def delete_word(event):
     row = event.currentTarget.closest('.word-row')
@@ -27,46 +22,51 @@ def delete_word(event):
     storage['user_data'] = json.dumps(user_dict)
     row.remove()
 
-def add_word(event):
-    # Берём только те слова из word_list, которых ещё нет у пользователя
-    existing = {item['word'] for item in user_dict}
-    available = [item for item in word_list if item['word'] not in existing]
+def word_fill(a):
+    s = ''
+    for i in a:
+        s += f'''
+                    <div class="word-row">
+                        <div class="word-info">
+                            <span class="word-title">{i['word']}</span>
+                            <span class="word-transcription">{i['transc']}</span>
+                        </div>
+                        <div class="delete-btn">
+                            <img src="../../assets/images/delete.png" alt="">
+                        </div>
+                    </div>'''
+    word_bar.html = s
+    delete_btn = document.querySelectorAll('.delete-btn')
+    for i in delete_btn:
+        i.bind('click', delete_word)
 
-    if not available:
-        return  # Все слова из списка уже добавлены
-
-    new_word = random.choice(available)
+def add_word(word):
+    new_word = {
+        'word': f'{word[0][0]}',
+        'transc': f'[{word[1][0]}]',
+        'transl': word[2],
+    }
     user_dict.append(new_word)
     storage['user_data'] = json.dumps(user_dict)
-    word_fill(new_word)
+    word_fill(user_dict)
 
-# CODE
-
+def window_clear(block):
+    for i in block:
+        i.value = ''
 
 # ONLOAD
 user_data = storage.get('user_data')
 user_dict = (json.loads(user_data) if user_data else [])
 
-for i in user_dict:
-    word_fill(i)
-delete_btn = document.querySelectorAll('.delete-btn')
-for i in delete_btn:
-    i.bind('click', delete_word)
+word_fill(user_dict)
 
 
-close_btn.bind('click', lambda _: setattr(modal_overlay.style, 'display', 'none'))
+close_btn.bind('click', lambda _: vis_modal('none'))
 
-delete_all_btn.bind('click', lambda _: [storage.pop('user_data', None), word_bar.clear()])
+delete_all_btn.bind('click', lambda _: (storage.pop('user_data', None), word_bar.clear()))
 
-add_btn.bind('click', lambda _: setattr(modal_overlay.style, 'display', 'flex'))
-storage['user_data'] = json.dumps(word_list)
+add_btn.bind('click', lambda _: vis_modal('flex'))
 
-
-# # Безопасное чтение (вернет None или значение по умолчанию, если ключа нет)
-# theme = storage.get('theme', 'light')
-
-# # 3. Удаление конкретного ключа
-# del storage['score']
-
-# # 4. Очистка всего хранилища для текущего сайта
-# storage.clear()
+add_window_param = [document.querySelector(f'#{i}') for i in ['word', 'transcription', 'translation']]
+send_add_btn.bind('click', lambda _: (add_word([i.value.split(' + ') for i in add_window_param]), window_clear(add_window_param), vis_modal('none')))
+cancel_add_btn.bind('click', lambda _: (window_clear(add_window_param), vis_modal('none')))

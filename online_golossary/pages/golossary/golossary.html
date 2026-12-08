@@ -29,18 +29,17 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Переводы</label>
+                <label class="form-label">Перевод (Вы можете прикрепить несколько переводов, в таком случае разделяйте их " + ")</label>
                 <div class="translations-list" id="translationsList">
                     <div class="translation-row">
-                        <input class="form-input" type="text" name="translations[]" placeholder="Перевод 1">
+                        <input class="form-input" type="text" name="translation"  id="translation" placeholder="Перевод">
                     </div>
                 </div>
-                <button type="button" class="add-translation-btn" id="addTranslationBtn">+ Добавить перевод</button>
             </div>
 
             <div class="card-actions">
                 <button type="button" class="btn btn-secondary">Отмена</button>
-                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <button type="button" class="btn btn-primary">Сохранить</button>
             </div>
         </form>
     </div>
@@ -90,7 +89,7 @@
             </div>
             <div class="right-pan">
                 <div class="action-buttons">
-    <!-- Кнопка: Скачать -->
+                    <!-- Кнопка: Скачать -->
                     <button class="action-btn" type="button" aria-label="Скачать список" title="Скачать">
                     <svg viewBox="0 0 24 24">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
