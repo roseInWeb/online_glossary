@@ -1,13 +1,19 @@
+// Variables
 $base-color: #623ab9;
 $base-color-hover: #623ab9dd;
+$subtitle-color: #7655bc;
+$bg-chrome: #faf7fe;
+$white: #ffffff;
+$shadow-primary: #7c5dfa4d;
+$shadow-hover: #7c5dfa76;
 
 // Header
-
 .header-cont {
-    background-color: #faf7fe;
+    background-color: $bg-chrome;
     position: fixed;
     top: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .header {
@@ -37,6 +43,7 @@ $base-color-hover: #623ab9dd;
     font-size: 20px;
     font-weight: 700;
     color: $base-color;
+
     &:hover {
         color: $base-color-hover;
     }
@@ -53,13 +60,10 @@ $base-color-hover: #623ab9dd;
     font-weight: 500;
     color: $base-color;
     text-decoration: none;
+
     &:hover {
         color: $base-color-hover;
     }
-}
-
-.nav-link:hover {
-    color: $base-color-hover;
 }
 
 .info-button {
@@ -68,13 +72,13 @@ $base-color-hover: #623ab9dd;
     justify-content: center;
     width: 28px;
     height: 28px;
-    & img {
+
+    img {
         width: 24px;
     }
 }
 
-// Main
-
+// Main & Hero
 .main {
     margin: 60px auto 0;
     padding: 24px;
@@ -91,7 +95,8 @@ $base-color-hover: #623ab9dd;
 .right-pannel {
     display: flex;
     align-items: center;
-    & img {
+
+    img {
         width: 65%;
         margin: 0 auto;
         display: flex;
@@ -108,7 +113,7 @@ $base-color-hover: #623ab9dd;
 .hero-subtitle {
     font-style: italic;
     font-size: 15px;
-    color: #7655bc;
+    color: $subtitle-color;
     padding-bottom: 40px;
     padding-left: 20px;
     font-weight: 500;
@@ -134,16 +139,20 @@ $base-color-hover: #623ab9dd;
     align-items: center;
     margin: 0 auto 20px;
     cursor: pointer;
-    box-shadow: 0 4px 12px #7c5dfa4d;
-    & span {
-        color: #ffffff;
+    box-shadow: 0 4px 12px $shadow-primary;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+    span {
+        color: $white;
     }
+
     &:hover {
         background-color: $base-color-hover;
-        box-shadow: 0 6px 16px #7c5dfa76;
+        box-shadow: 0 6px 16px $shadow-hover;
     }
 }
 
+// Features Grid
 .features-grid {
     display: flex;
     justify-content: space-evenly;
@@ -164,21 +173,25 @@ $base-color-hover: #623ab9dd;
     margin: 10px 0;
     height: 100px;
     width: 30%;
+    cursor: default;
+    transition: box-shadow 0.2s ease;
+
     &:hover {
-        & div {
+        box-shadow: 0 6px 16px $shadow-hover;
+
+        .feature-title {
             color: $base-color-hover;
         }
-        box-shadow: 0 6px 16px #7c5dfa76;
-        cursor: default;
     }
 }
 
 .feature-icon {
-    & img {
+    padding-bottom: 10px;
+
+    img {
         width: 28px;
         height: 24px;
     }
-    padding-bottom: 10px;
 }
 
 .feature-title {
@@ -187,11 +200,13 @@ $base-color-hover: #623ab9dd;
     color: $base-color;
 }
 
+// Footer
 .footer-cont {
-    background-color: #faf7fe;
+    background-color: $bg-chrome;
     position: fixed;
     bottom: 0;
     width: 100%;
+    z-index: 100;
 }
 
 .footer {
@@ -200,22 +215,18 @@ $base-color-hover: #623ab9dd;
     align-items: center;
     padding: 20px 40px;
     max-width: 1200px;
-    margin: 0 auto auto;
-    & * {
+    margin: 0 auto;
+
+    * {
         text-decoration: none;
         font-size: 16px;
         font-weight: 500;
     }
 }
 
-
-
-
-
-
+// Media Queries
 @media (max-width: 480px) {
     .header {
         padding: 15px 20px;
     }
 }
-    

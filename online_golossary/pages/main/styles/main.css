@@ -3,6 +3,7 @@
   position: fixed;
   top: 0;
   width: 100%;
+  z-index: 100;
 }
 
 .header {
@@ -49,10 +50,6 @@
   color: #623ab9;
   text-decoration: none;
 }
-.nav-link:hover {
-  color: rgba(98, 58, 185, 0.8666666667);
-}
-
 .nav-link:hover {
   color: rgba(98, 58, 185, 0.8666666667);
 }
@@ -128,6 +125,7 @@
   margin: 0 auto 20px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(124, 93, 250, 0.3019607843);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .create-btn span {
   color: #ffffff;
@@ -157,21 +155,22 @@
   margin: 10px 0;
   height: 100px;
   width: 30%;
-}
-.feature-item:hover div {
-  color: rgba(98, 58, 185, 0.8666666667);
+  cursor: default;
+  transition: box-shadow 0.2s ease;
 }
 .feature-item:hover {
   box-shadow: 0 6px 16px rgba(124, 93, 250, 0.462745098);
-  cursor: default;
+}
+.feature-item:hover .feature-title {
+  color: rgba(98, 58, 185, 0.8666666667);
 }
 
+.feature-icon {
+  padding-bottom: 10px;
+}
 .feature-icon img {
   width: 28px;
   height: 24px;
-}
-.feature-icon {
-  padding-bottom: 10px;
 }
 
 .feature-title {
@@ -185,6 +184,7 @@
   position: fixed;
   bottom: 0;
   width: 100%;
+  z-index: 100;
 }
 
 .footer {
@@ -193,7 +193,7 @@
   align-items: center;
   padding: 20px 40px;
   max-width: 1200px;
-  margin: 0 auto auto;
+  margin: 0 auto;
 }
 .footer * {
   text-decoration: none;
