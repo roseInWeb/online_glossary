@@ -12,7 +12,24 @@
 </head>
 <body>
     <div class="modal-overlay" id="addWordModal">
-        <form class="add-word-card" id="addWordForm" action="#" method="post">
+        <div class="show-card-window" data-modal="view-word">
+            <div class="modal-header">
+                <button type="button" class="close-btn" title="Закрыть">&times;</button>
+            </div>
+
+            <div class="word-view-content">
+                <h2 class="view-word-title" id="viewWordTitle"></h2>
+                <p class="view-word-transcription" id="viewWordTranscription"></p>
+                
+                <div class="view-word-divider"></div>
+                
+                <div class="view-translation-block">
+                    <span class="view-label">Перевод</span>
+                    <p class="view-word-translation" id="viewWordTranslation"></p>
+                </div>
+            </div>
+        </div>
+        <form class="add-card-window" id="addWordForm" action="#" method="post">
             <div class="card-header">
                 <h2 class="card-title">Новое слово</h2>
                 <button type="button" class="close-btn" title="Закрыть">&times;</button>

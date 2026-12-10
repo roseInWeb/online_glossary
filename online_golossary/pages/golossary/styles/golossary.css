@@ -1,3 +1,4 @@
+@charset "UTF-8";
 body {
   margin: 0;
   background-color: #f3effb;
@@ -241,7 +242,9 @@ body {
   z-index: 1000;
 }
 
-.add-word-card {
+.add-card-window {
+  display: none;
+  flex-direction: column;
   background-color: #ffffff;
   width: 100%;
   max-width: 450px;
@@ -253,47 +256,29 @@ body {
   border: 2px solid rgba(157, 141, 241, 0.2);
   box-sizing: border-box;
 }
-.add-word-card .card-header {
+.add-card-window .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
-.add-word-card .card-title {
+.add-card-window .card-title {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
   color: #623ab9;
 }
-.add-word-card .close-btn {
-  background-color: #f8f7fc;
-  border: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: #7b6f9e;
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.add-word-card .close-btn:hover {
-  background-color: #ebe6f8;
-  color: #623ab9;
-}
-.add-word-card .form-group {
+.add-card-window .form-group {
   margin-bottom: 16px;
 }
-.add-word-card .form-label {
+.add-card-window .form-label {
   display: block;
   font-size: 14px;
   font-weight: 600;
   color: #3d3460;
   margin-bottom: 8px;
 }
-.add-word-card .form-input {
+.add-card-window .form-input {
   width: 100%;
   padding: 12px 16px;
   font-size: 15px;
@@ -306,28 +291,28 @@ body {
   box-sizing: border-box;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.add-word-card .form-input::-moz-placeholder {
+.add-card-window .form-input::-moz-placeholder {
   color: #7b6f9e;
 }
-.add-word-card .form-input::placeholder {
+.add-card-window .form-input::placeholder {
   color: #7b6f9e;
 }
-.add-word-card .form-input:focus {
+.add-card-window .form-input:focus {
   border-color: #623ab9;
   background-color: #ffffff;
   box-shadow: 0 0 0 4px rgba(98, 58, 185, 0.1);
 }
-.add-word-card .translations-list {
+.add-card-window .translations-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.add-word-card .translation-row {
+.add-card-window .translation-row {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.add-word-card .remove-translation-btn {
+.add-card-window .remove-translation-btn {
   flex-shrink: 0;
   width: 38px;
   height: 38px;
@@ -342,11 +327,11 @@ body {
   justify-content: center;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.add-word-card .remove-translation-btn:hover {
+.add-card-window .remove-translation-btn:hover {
   background-color: #fdecef;
   color: #e05666;
 }
-.add-word-card .add-translation-btn {
+.add-card-window .add-translation-btn {
   margin-top: 10px;
   padding: 8px 14px;
   background-color: transparent;
@@ -358,11 +343,11 @@ body {
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.add-word-card .add-translation-btn:hover {
+.add-card-window .add-translation-btn:hover {
   background-color: #ebe6f8;
   border-color: #623ab9;
 }
-.add-word-card .favorite-toggle {
+.add-card-window .favorite-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -376,17 +361,17 @@ body {
   font-weight: 500;
   color: #3d3460;
 }
-.add-word-card .favorite-toggle input {
+.add-card-window .favorite-toggle input {
   accent-color: #623ab9;
   width: 18px;
   height: 18px;
   cursor: pointer;
 }
-.add-word-card .card-actions {
+.add-card-window .card-actions {
   display: flex;
   gap: 12px;
 }
-.add-word-card .btn {
+.add-card-window .btn {
   flex: 1;
   padding: 12px 20px;
   border-radius: 20px;
@@ -396,21 +381,168 @@ body {
   border: none;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
-.add-word-card .btn-primary {
+.add-card-window .btn-primary {
   background-color: #623ab9;
   color: #ffffff;
 }
-.add-word-card .btn-primary:hover {
+.add-card-window .btn-primary:hover {
   background-color: rgba(98, 58, 185, 0.8666666667);
   transform: translateY(-1px);
 }
-.add-word-card .btn-secondary {
+.add-card-window .btn-secondary {
   background-color: #f8f7fc;
   color: #623ab9;
   border: 1.5px solid #ebe6f8;
 }
-.add-word-card .btn-secondary:hover {
+.add-card-window .btn-secondary:hover {
   background-color: #ebe6f8;
+}
+
+.close-btn {
+  background-color: #f8f7fc;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #7b6f9e;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.close-btn:hover {
+  background-color: #ebe6f8;
+  color: #623ab9;
+}
+
+.show-card-window {
+  display: none;
+  flex-direction: column;
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 16px 40px rgba(45, 36, 76, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6246ea;
+  background-color: #f4f2ff;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f4f2ff;
+  color: #6246ea;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.modal-close:hover {
+  background-color: #e4dfff;
+}
+
+/* 4. Контент со словом и транскрипцией */
+.word-view-content {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.view-word-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d244c;
+  word-break: break-word;
+}
+
+.view-word-transcription {
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  color: #6b6388;
+}
+
+.view-word-divider {
+  height: 1.5px;
+  background-color: #f0edff;
+  margin: 20px 0;
+}
+
+/* 5. Плашка с переводом */
+.view-translation-block {
+  background-color: #faf9ff;
+  border: 1.5px solid #ebe6ff;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.view-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8a81a8;
+  margin-bottom: 6px;
+}
+
+.view-word-translation {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d244c;
+  line-height: 1.4;
+}
+
+/* 6. Кнопка «Понятно» */
+.modal-actions {
+  margin-top: 22px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background-color: #6246ea;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-submit:hover {
+  background-color: #5136d4;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
 }
 
 .footer-cont {

@@ -275,7 +275,9 @@ body {
     z-index: 1000;
 }
 
-.add-word-card {
+.add-card-window {
+    display: none;
+    flex-direction: column;
     background-color: #ffffff;
     width: 100%;
     max-width: 450px;
@@ -299,26 +301,6 @@ body {
         font-size: 22px;
         font-weight: 700;
         color: $base-color;
-    }
-
-    .close-btn {
-        background-color: #f8f7fc;
-        border: none;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        color: #7b6f9e;
-        font-size: 18px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 0.2s ease, color 0.2s ease;
-
-        &:hover {
-            background-color: #ebe6f8;
-            color: $base-color;
-        }
     }
 
     .form-group {
@@ -465,6 +447,153 @@ body {
     }
 }
 
+.close-btn {
+        background-color: #f8f7fc;
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: #7b6f9e;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background-color: #ebe6f8;
+            color: $base-color;
+        }
+    }
+
+.show-card-window {
+  display: none;
+  flex-direction: column;
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 16px 40px rgba(45, 36, 76, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6246ea;
+  background-color: #f4f2ff;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f4f2ff;
+  color: #6246ea;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.modal-close:hover {
+  background-color: #e4dfff;
+}
+
+/* 4. Контент со словом и транскрипцией */
+.word-view-content {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.view-word-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d244c;
+  word-break: break-word;
+}
+
+.view-word-transcription {
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  color: #6b6388;
+}
+
+.view-word-divider {
+  height: 1.5px;
+  background-color: #f0edff;
+  margin: 20px 0;
+}
+
+/* 5. Плашка с переводом */
+.view-translation-block {
+  background-color: #faf9ff;
+  border: 1.5px solid #ebe6ff;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.view-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8a81a8;
+  margin-bottom: 6px;
+}
+
+.view-word-translation {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d244c;
+  line-height: 1.4;
+}
+
+/* 6. Кнопка «Понятно» */
+.modal-actions {
+  margin-top: 22px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background-color: #6246ea;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-submit:hover {
+  background-color: #5136d4;
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
 
 // Footer
 .footer-cont {
