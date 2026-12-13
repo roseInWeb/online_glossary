@@ -1,7 +1,6 @@
 import json
 from browser import document, window, html
 from browser.local_storage import storage
-from list import word_list
 
 
 word_bar = document.querySelector('.left-pan')
