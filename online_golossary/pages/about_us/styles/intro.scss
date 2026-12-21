@@ -148,3 +148,18 @@ $text-muted: #747d8c;
         font-weight: 500;
     }
 }
+
+
+@media (max-width: 400px) {
+    .header {
+        padding: 20px 10px;
+    }
+
+    .main {
+        padding: 0 10px;
+    }
+
+    .card {
+        zoom: 0.8;
+    }
+}

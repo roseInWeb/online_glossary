@@ -20,7 +20,7 @@ $shadow-hover: #7c5dfa76;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    max-width: 1200px;
+    max-width: 870px;
     padding: 20px 40px;
     margin: 0 auto;
 }
@@ -82,7 +82,7 @@ $shadow-hover: #7c5dfa76;
 .main {
     margin: 60px auto 0;
     padding: 24px;
-    max-width: 1200px;
+    max-width: 870px;
     display: flex;
 }
 
@@ -97,7 +97,7 @@ $shadow-hover: #7c5dfa76;
     align-items: center;
 
     img {
-        width: 65%;
+        width: 300px;
         margin: 0 auto;
         display: flex;
     }
@@ -172,7 +172,7 @@ $shadow-hover: #7c5dfa76;
     border-left: 1px solid $base-color;
     margin: 10px 0;
     height: 100px;
-    width: 30%;
+    width: 33%;
     cursor: default;
     transition: box-shadow 0.2s ease;
 
@@ -214,7 +214,7 @@ $shadow-hover: #7c5dfa76;
     justify-content: space-around;
     align-items: center;
     padding: 20px 40px;
-    max-width: 1200px;
+    max-width: 870px;
     margin: 0 auto;
 
     * {
@@ -225,8 +225,30 @@ $shadow-hover: #7c5dfa76;
 }
 
 // Media Queries
-@media (max-width: 480px) {
-    .header {
-        padding: 15px 20px;
+@media (max-width: 767px) {
+    .right-pannel{
+        position: absolute;
+        left: 60%;
+        top: 75px;
+        & img {
+            width: 150px;
+        }
+    }
+
+    .main {
+        display: flex;
+        justify-content: center;
+    }
+
+    .left-pannel {
+        max-width: 100%;
+        margin:  30px auto;
+        padding: 0;
+    }
+}
+
+@media (max-width: 399px) {
+    .right-pannel{
+        display: none;
     }
 }
