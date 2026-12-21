@@ -618,3 +618,44 @@ body {
         font-weight: 500;
     }
 }
+
+@media (max-width: 1050px) {
+    :nth-child(1 of .right-pan) {
+        zoom: 0.9;
+    }
+}
+
+@media (max-width: 900px) {
+    .left-pan {
+        padding: 0 25px;
+    }
+    
+    .right-pan {
+        :nth-child(1 of &) {
+            right: 5%;
+        }
+        & img {
+            zoom: 0.9;
+        }
+    }
+}
+
+@media (max-width: 670px) {
+    :nth-child(1 of .right-pan) {
+        display: none;
+    }
+
+    .left-pan {
+        width: 85%;
+    }
+    
+    .action-buttons {
+        right: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header {
+        padding: 20px 10px;
+    }
+}
