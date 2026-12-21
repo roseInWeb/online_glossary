@@ -130,4 +130,16 @@
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding: 20px 10px;
+  }
+  .main {
+    padding: 0 10px;
+  }
+  .card {
+    zoom: 0.8;
+  }
 }/*# sourceMappingURL=intro.css.map */
