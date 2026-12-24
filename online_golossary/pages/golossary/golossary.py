@@ -29,7 +29,6 @@ def get_card_name(event):
     row = event.currentTarget.closest('.word-row')
     word_text = row.querySelector('.word-title').text
     res = next((i for i in user_dict if i['word'] == word_text), None)
-    # console.log(res)
     return res
 
 
@@ -88,7 +87,7 @@ word_fill(user_dict)
 for i in close_btn: 
     i.bind('click', lambda _: (vis_modal(add_card_window, 'none'), vis_modal(show_card_window, 'none')))
 
-delete_all_btn.bind('click', lambda _: (storage.pop('user_data', None), word_bar.clear()))
+delete_all_btn.bind('click', lambda _: ((storage.pop('user_data', None), word_bar.clear()) if (window.confirm('Вы точно хотите удалить весь список слов?')) else None))
 
 add_btn.bind('click', lambda _: vis_modal(add_card_window, 'flex'))
 
